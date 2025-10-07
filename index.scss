@@ -1,0 +1,77 @@
+// ==========================
+// VARIABLES
+// ==========================
+$primary-color: #007bff;
+$secondary-color: #f8f9fa;
+$text-color: #333;
+$border-radius: 10px;
+
+// ==========================
+// MIXINS
+// ==========================
+@mixin card-style {
+  background-color: $secondary-color;
+  border-radius: $border-radius;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+// ==========================
+// BASE STYLES
+// ==========================
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fafafa;
+  color: $text-color;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: $primary-color;
+  color: white;
+  text-align: center;
+  padding: 1.5rem 0;
+
+  h1 {
+    margin: 0;
+  }
+}
+
+// ==========================
+// CARD SECTION
+// ==========================
+.card {
+  @include card-style;
+  width: 300px;
+  margin: 40px auto;
+  text-align: center;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  button {
+    background-color: $primary-color;
+    color: white;
+    border: none;
+    border-radius: $border-radius;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-top: 15px;
+
+    &:hover {
+      background-color: darken($primary-color, 10%);
+    }
+  }
+}
+
+// ==========================
+// FOOTER
+// ==========================
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #eee;
+}
